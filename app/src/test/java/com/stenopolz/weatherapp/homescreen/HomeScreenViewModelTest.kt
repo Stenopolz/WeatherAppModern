@@ -84,6 +84,15 @@ class HomeScreenViewModelTest {
     }
 
     @Test
+    fun `onAddCityClicked emits OpenAddCity`() = runTest {
+        viewModel.getActions().test {
+            viewModel.onAddCityClicked()
+            advanceUntilIdle()
+            awaitItem() shouldBe HomeAction.OpenAddCity
+        }
+    }
+
+    @Test
     fun `onRemoveCity removes the city from the repository`() = runTest {
         viewModel.onRemoveCity(newYork.id)
         advanceUntilIdle()

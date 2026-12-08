@@ -1,7 +1,8 @@
 package com.stenopolz.weatherapp.homescreen
 
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -9,7 +10,10 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Delete
+import androidx.compose.material3.Button
+import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Scaffold
@@ -29,6 +33,7 @@ import kotlinx.coroutines.launch
 @Composable
 fun HomeScreenView(
     navigateToDetailsScreen: (String) -> Unit,
+    navigateToAddCityScreen: () -> Unit,
     viewModel: HomeScreenViewModel,
 ) {
     val lifecycleOwner = LocalLifecycleOwner.current
@@ -41,12 +46,25 @@ fun HomeScreenView(
                         is HomeAction.ShowCity -> {
                             navigateToDetailsScreen(action.cityId)
                         }
+
+                        is HomeAction.OpenAddCity -> {
+                            navigateToAddCityScreen()
+                        }
                     }
                 }
             }
         }
     }
-    Scaffold { paddingValues ->
+    Scaffold(
+        floatingActionButton = {
+            FloatingActionButton(onClick = viewModel::onAddCityClicked) {
+                Icon(
+                    imageVector = Icons.Default.Add,
+                    contentDescription = "Add city",
+                )
+            }
+        }
+    ) { paddingValues ->
         val state = viewModel.getState().collectAsStateWithLifecycle()
         when (val currentValue = state.value) {
             is HomeState.Loading -> {
@@ -57,7 +75,8 @@ fun HomeScreenView(
 
             is HomeState.Empty -> {
                 EmptyView(
-                    modifier = Modifier.padding(paddingValues)
+                    modifier = Modifier.padding(paddingValues),
+                    onAddCityClicked = viewModel::onAddCityClicked,
                 )
             }
 
@@ -86,12 +105,20 @@ private fun LoadingView(
 @Composable
 private fun EmptyView(
     modifier: Modifier = Modifier,
+    onAddCityClicked: () -> Unit,
 ) {
-    Box(
+    Column(
         modifier = modifier.fillMaxSize(),
-        contentAlignment = Alignment.Center,
+        verticalArrangement = Arrangement.Center,
+        horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Text(text = "Add your first city")
+        Button(
+            onClick = onAddCityClicked,
+            modifier = Modifier.padding(top = 16.dp),
+        ) {
+            Text(text = "Add city")
+        }
     }
 }
 

@@ -1,6 +1,7 @@
 package com.stenopolz.weatherapp.network
 
 import com.stenopolz.weatherapp.BuildConfig
+import com.stenopolz.weatherapp.network.api.GeocodingAPI
 import com.stenopolz.weatherapp.network.api.WeatherAPI
 import com.stenopolz.weatherapp.network.api.WeatherOneCallAPI
 import dagger.Module
@@ -55,4 +56,8 @@ class NetworkModule {
     @Provides
     fun provideWeatherApi(retrofit: Retrofit): WeatherAPI =
         retrofit.create(WeatherAPI::class.java)
+
+    @Provides
+    fun provideGeocodingApi(retrofit: Retrofit): GeocodingAPI =
+        retrofit.create(GeocodingAPI::class.java)
 }

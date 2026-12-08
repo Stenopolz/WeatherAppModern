@@ -1,5 +1,6 @@
 package com.stenopolz.weatherapp.network
 
+import com.stenopolz.weatherapp.domain.CitySearchRepository
 import com.stenopolz.weatherapp.domain.WeatherRepository
 import dagger.Binds
 import dagger.Module
@@ -14,4 +15,9 @@ abstract class DataModule {
     abstract fun bindWeatherRepository(
         weatherRepositoryImpl: WeatherRepositoryImpl
     ): WeatherRepository
+
+    @Binds
+    abstract fun bindCitySearchRepository(
+        citySearchRepositoryImpl: CitySearchRepositoryImpl
+    ): CitySearchRepository
 }

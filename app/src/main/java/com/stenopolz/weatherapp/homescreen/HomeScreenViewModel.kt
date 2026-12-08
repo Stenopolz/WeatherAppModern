@@ -40,6 +40,12 @@ class HomeScreenViewModel @Inject constructor(
         }
     }
 
+    fun onAddCityClicked() {
+        viewModelScope.launch {
+            actions.emit(HomeAction.OpenAddCity)
+        }
+    }
+
     fun onRemoveCity(cityId: String) {
         viewModelScope.launch {
             citiesRepository.removeCity(cityId)

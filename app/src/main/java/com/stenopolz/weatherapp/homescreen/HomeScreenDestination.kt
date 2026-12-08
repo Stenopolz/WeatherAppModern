@@ -10,13 +10,11 @@ object HomeScreenDestination
 
 fun NavGraphBuilder.addHomeScreenDestination(
     navigateToDetailsScreen: (String) -> Unit,
-    navigateToTimerScreen: () -> Unit,
 ) {
     composable<HomeScreenDestination> {
         HomeScreenView(
             viewModel = hiltViewModel(),
             navigateToDetailsScreen = navigateToDetailsScreen,
-            navigateToTimerScreen = navigateToTimerScreen,
         )
     }
 }

@@ -36,10 +36,4 @@ class HomeScreenViewModel @Inject constructor(
             actions.emit(HomeAction.ShowCity(city))
         }
     }
-
-    fun onTimerClicked() {
-        viewModelScope.launch {
-            actions.emit(HomeAction.ShowTimer)
-        }
-    }
 }

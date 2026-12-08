@@ -4,7 +4,6 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.material3.Button
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -21,7 +20,6 @@ import kotlinx.coroutines.launch
 @Composable
 fun HomeScreenView(
     navigateToDetailsScreen: (String) -> Unit,
-    navigateToTimerScreen: () -> Unit,
     viewModel: HomeScreenViewModel,
 ) {
     val lifecycleOwner = LocalLifecycleOwner.current
@@ -33,10 +31,6 @@ fun HomeScreenView(
                     when (action) {
                         is HomeAction.ShowCity -> {
                             navigateToDetailsScreen(action.cityName)
-                        }
-
-                        is HomeAction.ShowTimer -> {
-                            navigateToTimerScreen()
                         }
                     }
                 }
@@ -57,7 +51,6 @@ fun HomeScreenView(
                     modifier = Modifier.padding(paddingValues),
                     cities = currentValue.cities,
                     navigateToDetailsScreen = viewModel::onCityClicked,
-                    navigateToTimerScreen = viewModel::onTimerClicked,
                 )
             }
         }
@@ -79,16 +72,10 @@ private fun HomeScreenSuccessView(
     modifier: Modifier = Modifier,
     cities: List<String>,
     navigateToDetailsScreen: (String) -> Unit,
-    navigateToTimerScreen: () -> Unit,
 ) {
     LazyColumn(
         modifier = modifier,
     ) {
-        item {
-            Button(onClick = navigateToTimerScreen) {
-                Text(text = "Go to Timer")
-            }
-        }
         items(cities, key = { it }) { city ->
             Text(
                 text = city,

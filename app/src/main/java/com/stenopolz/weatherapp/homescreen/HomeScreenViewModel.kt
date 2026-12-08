@@ -4,7 +4,6 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.stenopolz.weatherapp.domain.CitiesRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
-import kotlinx.coroutines.channels.BufferOverflow
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -16,10 +15,14 @@ import javax.inject.Inject
 
 @HiltViewModel
 class HomeScreenViewModel @Inject constructor(
-    citiesRepository: CitiesRepository,
+    private val citiesRepository: CitiesRepository,
 ) : ViewModel() {
-    private val state = citiesRepository.getCities().map {
-        HomeState.Success(it.map { city -> city.name })
+    private val state = citiesRepository.getCities().map { cities ->
+        if (cities.isEmpty()) {
+            HomeState.Empty
+        } else {
+            HomeState.Success(cities.map { city -> CityItem(id = city.id, name = city.name) })
+        }
     }.stateIn(
         scope = viewModelScope,
         started = SharingStarted.WhileSubscribed(),
@@ -31,9 +34,15 @@ class HomeScreenViewModel @Inject constructor(
 
     fun getState(): StateFlow<HomeState> = state
 
-    fun onCityClicked(city: String) {
+    fun onCityClicked(cityId: String) {
         viewModelScope.launch {
-            actions.emit(HomeAction.ShowCity(city))
+            actions.emit(HomeAction.ShowCity(cityId))
+        }
+    }
+
+    fun onRemoveCity(cityId: String) {
+        viewModelScope.launch {
+            citiesRepository.removeCity(cityId)
         }
     }
 }

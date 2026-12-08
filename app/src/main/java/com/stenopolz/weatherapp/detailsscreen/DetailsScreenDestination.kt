@@ -9,7 +9,7 @@ import kotlinx.serialization.Serializable
 
 @Serializable
 data class DetailsScreenDestination(
-    val cityName: String,
+    val cityId: String,
 )
 
 fun NavGraphBuilder.addDetailsScreenDestination(
@@ -23,6 +23,6 @@ fun NavGraphBuilder.addDetailsScreenDestination(
     }
 }
 
-fun NavHostController.navigateToDetailsScreen(cityName: String) {
-    navigate(DetailsScreenDestination(cityName))
+fun NavHostController.navigateToDetailsScreen(cityId: String) {
+    navigate(DetailsScreenDestination(cityId))
 }

@@ -10,11 +10,13 @@ object HomeScreenDestination
 
 fun NavGraphBuilder.addHomeScreenDestination(
     navigateToDetailsScreen: (String) -> Unit,
+    navigateToAddCityScreen: () -> Unit,
 ) {
     composable<HomeScreenDestination> {
         HomeScreenView(
             viewModel = hiltViewModel(),
             navigateToDetailsScreen = navigateToDetailsScreen,
+            navigateToAddCityScreen = navigateToAddCityScreen,
         )
     }
 }

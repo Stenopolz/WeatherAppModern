@@ -21,7 +21,7 @@ class DetailsScreenViewModel @Inject constructor(
     citiesRepository: CitiesRepository,
     weatherRepository: WeatherRepository,
 ) : ViewModel() {
-    val cityName: String = savedStateHandle.toRoute<DetailsScreenDestination>().cityName
+    val cityId: String = savedStateHandle.toRoute<DetailsScreenDestination>().cityId
 
     private val state = MutableStateFlow<DetailsScreenState>(DetailsScreenState.Loading)
 
@@ -33,7 +33,7 @@ class DetailsScreenViewModel @Inject constructor(
 
     init {
         viewModelScope.launch {
-            val city = citiesRepository.getCityByName(cityName)
+            val city = citiesRepository.getCityById(cityId)
             if (city != null) {
                 weatherRepository.getWeather(city).fold(
                     onSuccess = { weather ->

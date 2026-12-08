@@ -6,6 +6,8 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.rememberNavController
+import com.stenopolz.weatherapp.addcityscreen.addAddCityDestination
+import com.stenopolz.weatherapp.addcityscreen.navigateToAddCityScreen
 import com.stenopolz.weatherapp.detailsscreen.addDetailsScreenDestination
 import com.stenopolz.weatherapp.detailsscreen.navigateToDetailsScreen
 import com.stenopolz.weatherapp.homescreen.HomeScreenDestination
@@ -27,8 +29,12 @@ class MainActivity : ComponentActivity() {
                 ) {
                     addHomeScreenDestination(
                         navigateToDetailsScreen = navController::navigateToDetailsScreen,
+                        navigateToAddCityScreen = navController::navigateToAddCityScreen,
                     )
                     addDetailsScreenDestination(
+                        navigateBack = navController::navigateUp
+                    )
+                    addAddCityDestination(
                         navigateBack = navController::navigateUp
                     )
                 }

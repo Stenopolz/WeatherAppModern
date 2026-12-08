@@ -21,7 +21,6 @@ class WeatherRepositoryImpl @Inject constructor(
         val response = weatherOneCallAPI.getCurrentWeather(
             lat = city.location.lat,
             lon = city.location.lon,
-            appId = "32bcd3b9c4b54609b053d0f5526b7017"
         )
         val weatherData = response.data.first()
         val weather = response.data.first().weather.first()
@@ -38,7 +37,6 @@ class WeatherRepositoryImpl @Inject constructor(
         val response = weatherAPI.getWeather(
             lat = city.location.lat,
             lon = city.location.lon,
-            apiKey = "32bcd3b9c4b54609b053d0f5526b7017"
         )
         val weatherData = response.mainWeather
         val weather = response.weather.first()

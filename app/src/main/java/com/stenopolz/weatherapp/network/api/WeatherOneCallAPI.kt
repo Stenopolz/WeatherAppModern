@@ -15,7 +15,5 @@ interface WeatherOneCallAPI {
         units: String = "metric",
         @Query("lang")
         lang: String = "en",
-        @Query("appid")
-        appId: String,
     ): WeatherOneCallResponseDTO
 }
